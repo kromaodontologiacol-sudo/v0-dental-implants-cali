@@ -4,6 +4,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { trackMetaEvent } from "@/components/meta-pixel-events"
 
 export function ContactFormSection() {
   const [name, setName] = useState("")
@@ -11,6 +12,11 @@ export function ContactFormSection() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
+    trackMetaEvent(
+      "Lead",
+      { content_name: "Formulario valoracion", content_category: "Implantes Dentales" },
+      { name, phone }
+    )
     const message = encodeURIComponent(
       `Hola, soy ${name}. Mi teléfono es ${phone}. Estoy interesado/a en una valoración de implantes dentales.`
     )
