@@ -3,6 +3,7 @@ import { Inter, Playfair_Display } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import Script from 'next/script'
 import { MetaPixelEvents } from '@/components/meta-pixel-events'
+import { MarcarOrigenWhatsApp } from '@/components/marcar-origen-whatsapp'
 import './globals.css'
 
 const _inter = Inter({ subsets: ["latin"] })
@@ -48,6 +49,7 @@ export default function RootLayout({
         {children}
         <Analytics />
         <MetaPixelEvents />
+        <MarcarOrigenWhatsApp />
         <Script id="meta-pixel" strategy="afterInteractive">
           {`
             !function(f,b,e,v,n,t,s)
